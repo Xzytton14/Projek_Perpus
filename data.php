@@ -1,5 +1,7 @@
 <?php
+session_start();
 require_once ('koneksi.php');
+require_once ('auth.php');
 
 $hasil = mysqli_query($koneksi, "SELECT * FROM anggota ORDER BY id DESC");
 
@@ -15,6 +17,7 @@ $hasil = mysqli_query($koneksi, "SELECT * FROM anggota ORDER BY id DESC");
 <body>
     <h1>Data Anggota</h1>
 
+    <p>Selamat Datang <?= htmlspecialchars($_SESSION['nama_lengkap']); ?>!</p>
     <?php if (isset($_GET['status']) && $_GET['status'] === 'diubah'): ?>
         <p> class="sukses">Data anggota berhasil diperbarui!</p>
     <?php endif; ?>
@@ -63,5 +66,10 @@ $hasil = mysqli_query($koneksi, "SELECT * FROM anggota ORDER BY id DESC");
     </tbody>
     </table><br>    
     <a href="form_anggota.php">Isi Form Kembali</a>
+
+    <form action="logout.php" method="post" onSubmit="return confirm('Apakah Anda yakin ingin logout?');">
+        <button type="submit">Logout</button>
+    </form>
+
 </body>
 </html>
